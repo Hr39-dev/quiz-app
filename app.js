@@ -2,6 +2,12 @@
   const $ = (id) => document.getElementById(id);
   const screens = ["setup", "quiz", "result"];
   let difficulty = "Easy", questions = [], index = 0, selected = null, correct = 0;
+  const NAME_KEY = "codequest.playerName";
+  const savedName = localStorage.getItem(NAME_KEY);
+  if (savedName) {
+    $("playerName").value = savedName;
+    $("nameHint").textContent = `Welcome back, ${savedName}! Your name is saved on this browser.`;
+  }
   const shuffle = (items) => {
     const a = [...items];
     for (let i = a.length - 1; i > 0; i--) {
@@ -19,10 +25,21 @@
     btn.classList.add("active"); difficulty = btn.dataset.level;
   }));
   function start() {
+    const playerName = $("playerName").value.trim();
+    if (!playerName) {
+      $("playerName").setCustomValidity("Please enter your name to continue.");
+      $("playerName").reportValidity();
+      $("playerName").focus();
+      return;
+    }
+    $("playerName").setCustomValidity("");
+    localStorage.setItem(NAME_KEY, playerName);
+    $("nameHint").textContent = `Welcome back, ${playerName}! Your name is saved on this browser.`;
     const count = Number($("questionCount").value);
     questions = shuffle(window.QUIZ_QUESTIONS.filter(q => q.difficulty === difficulty)).slice(0, count);
     index = 0; correct = 0; selected = null;
     $("quizLevel").textContent = difficulty + " level";
+    $("quizPlayerName").textContent = `Player: ${$("playerName").value.trim()}`;
     $("totalNumber").textContent = questions.length;
     show("quiz"); renderQuestion();
   }
@@ -54,6 +71,7 @@
   }
   function finish() {
     const total = questions.length, wrong = total - correct, pct = Math.round(correct / total * 100);
+    $("resultPlayerName").textContent = `Well played, ${$("playerName").value.trim()}!`;
     $("percentage").textContent = pct + "%";
     $("correctCount").textContent = correct;
     $("wrongCount").textContent = wrong;
@@ -63,6 +81,11 @@
     $("resultMessage").textContent = pct >= 85 ? "You have a strong grasp of this level. Keep challenging yourself." : pct >= 65 ? "A solid attempt. Review the topics you found tricky and go again." : pct >= 40 ? "You are making progress. A little more practice will make a difference." : "Every attempt is a step forward. Revisit the fundamentals and try again.";
     show("result");
   }
+  $("playerName").addEventListener("input", () => $("playerName").setCustomValidity(""));
+  $("changeNameBtn").addEventListener("click", () => {
+    $("playerName").focus();
+    $("playerName").select();
+  });
   $("startBtn").addEventListener("click", start);
   $("nextBtn").addEventListener("click", () => {
     if (selected === null) return;

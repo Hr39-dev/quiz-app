@@ -20,6 +20,14 @@
       <div class="eyebrow"><span class="eyebrow-line"></span> TEST YOUR C KNOWLEDGE</div>
       <h1>Think in <span class="gradient-text">C.</span><br>Code with confidence.</h1>
       <p class="intro">A focused challenge covering C fundamentals, arrays, strings, pointers, memory and more. Choose your level and get started.</p>
+      <div class="field name-field">
+        <label for="playerName">YOUR NAME</label>
+        <div class="name-entry">
+          <input id="playerName" type="text" maxlength="60" autocomplete="name" placeholder="Enter your name" required>
+          <button id="changeNameBtn" class="secondary-btn" type="button">Change name</button>
+        </div>
+        <p class="hint" id="nameHint">Your name is saved in this browser and used when you return.</p>
+      </div>
       <div class="stats">
         <div><strong>90</strong><span>Curated questions</span></div>
         <div><strong>03</strong><span>Difficulty levels</span></div>
@@ -51,7 +59,7 @@
 
     <section id="quiz" class="panel quiz-panel hidden">
       <div class="quiz-head">
-        <div><div class="eyebrow">YOUR CHALLENGE</div><h2 id="quizLevel">Easy level</h2></div>
+        <div><div class="eyebrow">YOUR CHALLENGE</div><h2 id="quizLevel">Easy level</h2><p class="hint" id="quizPlayerName"></p></div>
         <div class="question-counter"><strong id="currentNumber">01</strong><span>/ <span id="totalNumber">30</span></span></div>
       </div>
       <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
@@ -67,6 +75,7 @@
     <section id="result" class="panel result-panel hidden">
       <div class="result-icon">✓</div>
       <div class="eyebrow centered">CHALLENGE COMPLETE</div>
+      <p class="hint" id="resultPlayerName"></p>
       <h2 id="resultTitle">Nicely done.</h2>
       <p id="resultMessage" class="intro centered"></p>
       <div class="score-ring" id="scoreRing"><div><strong id="percentage">0%</strong><span>YOUR SCORE</span></div></div>
