@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A 90-question C programming quiz with three difficulty levels.">
+  <title>C Quiz Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="C Quiz Challenge home"><span class="brand-mark">C</span><span>CODE<span class="muted">QUEST</span></span></a>
+      <span class="top-tag"><i></i> 90 QUESTIONS · 3 LEVELS</span>
+    </header>
+
+    <section id="setup" class="panel setup-panel">
+      <div class="eyebrow"><span class="eyebrow-line"></span> TEST YOUR C KNOWLEDGE</div>
+      <h1>Think in <span class="gradient-text">C.</span><br>Code with confidence.</h1>
+      <p class="intro">A focused challenge covering C fundamentals, arrays, strings, pointers, memory and more. Choose your level and get started.</p>
+      <div class="stats">
+        <div><strong>90</strong><span>Curated questions</span></div>
+        <div><strong>03</strong><span>Difficulty levels</span></div>
+        <div><strong>01</strong><span>Final result</span></div>
+      </div>
+      <div class="setup-grid">
+        <div class="field">
+          <label for="difficulty">CHOOSE DIFFICULTY</label>
+          <div class="level-picker" id="levelPicker">
+            <button class="level active" data-level="Easy"><span class="level-dot easy-dot"></span><b>Easy</b><small>Build the basics</small></button>
+            <button class="level" data-level="Medium"><span class="level-dot medium-dot"></span><b>Medium</b><small>Go a little deeper</small></button>
+            <button class="level" data-level="Hard"><span class="level-dot hard-dot"></span><b>Hard</b><small>Challenge yourself</small></button>
+          </div>
+        </div>
+        <div class="field length-field">
+          <label for="questionCount">NUMBER OF QUESTIONS</label>
+          <select id="questionCount">
+            <option value="10">10 questions · Quick round</option>
+            <option value="15">15 questions · Standard</option>
+            <option value="20">20 questions · Extended</option>
+            <option value="30" selected>30 questions · Full level</option>
+          </select>
+          <p class="hint">Questions are shuffled each time you play.</p>
+        </div>
+      </div>
+      <button id="startBtn" class="primary-btn">Start the challenge <span>↗</span></button>
+      <p class="quiet-note">No answers or scores are revealed until you finish.</p>
+    </section>
+
+    <section id="quiz" class="panel quiz-panel hidden">
+      <div class="quiz-head">
+        <div><div class="eyebrow">YOUR CHALLENGE</div><h2 id="quizLevel">Easy level</h2></div>
+        <div class="question-counter"><strong id="currentNumber">01</strong><span>/ <span id="totalNumber">30</span></span></div>
+      </div>
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      <div class="question-meta"><span id="levelPill" class="pill">EASY</span><span id="answeredText">Question 1 of 30</span></div>
+      <h3 id="questionText" class="question-text"></h3>
+      <div id="options" class="options"></div>
+      <div class="quiz-foot">
+        <span class="privacy-note">Your score stays hidden until the end.</span>
+        <button id="nextBtn" class="primary-btn" disabled>Next question <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="result" class="panel result-panel hidden">
+      <div class="result-icon">✓</div>
+      <div class="eyebrow centered">CHALLENGE COMPLETE</div>
+      <h2 id="resultTitle">Nicely done.</h2>
+      <p id="resultMessage" class="intro centered"></p>
+      <div class="score-ring" id="scoreRing"><div><strong id="percentage">0%</strong><span>YOUR SCORE</span></div></div>
+      <div class="result-stats">
+        <div><strong id="correctCount">0</strong><span>Correct</span></div>
+        <div><strong id="wrongCount">0</strong><span>Incorrect</span></div>
+        <div><strong id="totalCount">0</strong><span>Attempted</span></div>
+      </div>
+      <div class="result-actions"><button id="retryBtn" class="primary-btn">Try again <span>↻</span></button><button id="homeBtn" class="secondary-btn">Back to levels</button></div>
+    </section>
+    <footer><span>CODEQUEST</span><span>Built for curious minds · Keep learning, keep building.</span></footer>
+  </main>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
